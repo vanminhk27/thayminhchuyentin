@@ -24,3 +24,40 @@ function renderSearch(){const matches=getMatches(searchInput.value);searchResult
 searchInput.addEventListener("input",renderSearch);searchInput.addEventListener("focus",renderSearch);searchForm.addEventListener("submit",event=>{event.preventDefault();const first=getMatches(searchInput.value)[0];if(first){if(first.target.startsWith("http"))window.open(first.target,"_blank","noopener,noreferrer");else window.location.href=first.target}});document.addEventListener("click",event=>{if(!event.target.closest(".searchWrap"))searchResults.classList.remove("open")});
 const menuToggle=document.getElementById("menuToggle"),mainNav=document.getElementById("mainNav");function closeMenu(){mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰";document.body.classList.remove("menu-open")}menuToggle.addEventListener("click",()=>{const open=mainNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.textContent=open?"✕":"☰";document.body.classList.toggle("menu-open",open)});mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));window.addEventListener("resize",()=>{if(innerWidth>760)closeMenu()});
 const sections=[...document.querySelectorAll("main section[id]")],navLinks=[...mainNav.querySelectorAll("a[href^='#']")];const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+entry.target.id))}),{rootMargin:"-25% 0px -65% 0px"});sections.forEach(section=>observer.observe(section));
+
+
+/* Student achievement carousel: progressive enhancement; original navigation and search are unchanged. */
+(()=>{
+  const track=document.getElementById("awardTrack"), controls=document.querySelector(".awardControls");
+  if(!track||!controls||track.children.length<2)return;
+  const prev=document.getElementById("awardPrev"),next=document.getElementById("awardNext"),pause=document.getElementById("awardPause");
+  if(!prev||!next||!pause)return;
+  track.classList.add("is-carousel");controls.hidden=false;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  let stopped=reduced.matches,hovered=false,focused=false,visible=false,lastInteraction=0;
+  const sync=()=>{pause.textContent=stopped?"Tiếp tục":"Tạm dừng";pause.setAttribute("aria-pressed",String(stopped));};
+  const move=direction=>{
+    const max=Math.max(0,track.scrollWidth-track.clientWidth);
+    if(max<2)return;
+    const stride=track.children[1].offsetLeft-track.children[0].offsetLeft;
+    if(stride<=0)return;
+    let target=track.scrollLeft+direction*stride;
+    if(direction>0&&track.scrollLeft>=max-3)target=0;
+    if(direction<0&&track.scrollLeft<=3)target=max;
+    track.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:reduced.matches?"auto":"smooth"});
+  };
+  const interacted=()=>{lastInteraction=Date.now();};
+  prev.addEventListener("click",()=>{interacted();move(-1);});
+  next.addEventListener("click",()=>{interacted();move(1);});
+  pause.addEventListener("click",()=>{stopped=!stopped;interacted();sync();});
+  track.addEventListener("pointerenter",()=>{hovered=true;});
+  track.addEventListener("pointerleave",()=>{hovered=false;});
+  track.addEventListener("pointerdown",interacted,{passive:true});
+  track.addEventListener("touchend",interacted,{passive:true});
+  track.addEventListener("focusin",()=>{focused=true;});
+  track.addEventListener("focusout",event=>{focused=track.contains(event.relatedTarget);});
+  if(reduced.addEventListener)reduced.addEventListener("change",()=>{if(reduced.matches){stopped=true;sync();}});
+  if("IntersectionObserver" in window)new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);},{threshold:.15}).observe(track);else visible=true;
+  sync();
+  setInterval(()=>{if(!stopped&&!hovered&&!focused&&visible&&!document.hidden&&Date.now()-lastInteraction>6000)move(1);},4500);
+})();
