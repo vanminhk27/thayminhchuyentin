@@ -67,7 +67,7 @@
 .albumHeroGrid { display: grid; grid-template-columns: .88fr 1.12fr; align-items: center; gap: clamp(28px, 4vw, 56px); }
 .albumHeroCopy, .albumHeroVisual { min-width: 0; }
 .albumEyebrow { display: block; margin: 0 0 14px; color: #ffc939; font-size: 12px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
-.albumHeroTitle { margin: 0; max-width: 13ch; color: #fff; font-size: clamp(36px, 4.3vw, 60px); font-weight: 750; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+.albumHeroTitle { margin: 0; max-width: none; color: #fff; font-size: clamp(36px, 4vw, 54px); font-weight: 750; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
 .albumHeroTitle span, .albumHeroTitle em { color: #ffc939; font-style: normal; }
 .albumLead { max-width: 550px; margin: 22px 0 0; color: #d5e2f3; font-size: 16px; line-height: 1.85; }
 .albumHeroActions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
@@ -243,7 +243,7 @@ body.gallery-viewing { overflow: hidden; }
   .albumBrand img { width: 44px; height: 44px; }
   .albumBrandCopy b { font-size: 17px; }
   .albumBrandCopy span { font-size: 11px; }
-  .albumNav { width: 100%; gap: 0 20px; }
+  .albumNav { width: 100%; gap: 0 12px; }
   .albumNav a { font-size: 13px; min-height: 38px; }
   .albumHero { padding-block: 36px 40px; }
   .albumEyebrow { font-size: 11px; letter-spacing: .12em; }
@@ -291,3 +291,5 @@ body.gallery-viewing { overflow: hidden; }
   .albumCard:hover .albumCardImage img, .memoryCard:hover img { transform: none; }
   .galleryLightbox.is-loading .galleryLightboxStage::before { animation: none; }
 }
+
+.albumArrow { display: inline-block; width: 1em; height: 1em; vertical-align: middle; flex: none; }

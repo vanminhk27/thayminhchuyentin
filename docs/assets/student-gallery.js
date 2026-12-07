@@ -140,7 +140,7 @@
     const caption = element("p", "galleryLightboxCaption");
     caption.id = "studentGalleryLightboxCaption";
     dialog.setAttribute("aria-describedby", caption.id);
-    const original = element("a", "galleryLightboxOpen", "Mở ảnh đầy đủ ↗");
+    const original = element("a", "galleryLightboxOpen", "Mở ảnh đầy đủ");
     original.target = "_blank";
     original.rel = "noopener noreferrer";
     const loadStatus = element("p", "galleryLightboxStatus");
