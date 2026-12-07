@@ -1,0 +1,130 @@
+/* Accessible color, responsive spacing, and lightweight motion for the homepage. */
+:root { --gold: #ffc939; --accent-text: #8a5400; }
+html { scroll-padding-top: 86px; }
+body { text-rendering: optimizeLegibility; }
+::selection { color: #09234a; background: #ffe59a; }
+
+/* Keep a clear hierarchy across both light and dark sections. */
+.cta, .programOutcome a, .aboutActions .primary, .achievementBar a,
+.contactActions a:not(.secondary), .curriculumFooter a,
+.embeddedActions a:not(.secondary) { color: #10264a; background: var(--gold); }
+.aboutText .label, .knowledgeCard .eyebrow, .pathnum { color: #835000; }
+.experienceBadge { color: #10264a; background: linear-gradient(135deg, #ffe38b, #ffc939); border-radius: 18px; }
+.programCard.scratch { --program-color: #9b5c00; }
+.programCard.application { --program-color: #087087; }
+.curriculumGroup:nth-child(2) .stageNo { background: #087087; }
+.curriculumGroup:nth-child(4) .stageNo { background: #9b5c00; }
+.embeddedActions a { border-radius: 10px; }
+.embeddedStep, .contactitem { border-radius: 12px; }
+.embeddedShell { isolation: isolate; }
+.programHead { background: transparent; }
+.programEyebrow { line-height: 1.6; }
+.aboutText h2 { letter-spacing: -.035em; }
+.aboutLead { max-width: 68ch; }
+.knowledgeCard { padding: 25px; }
+.knowledgeCard .eyebrow { font-size: 11px; }
+
+/* Hero uses the original artwork, with live text and clear supporting facts. */
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .18; background-image: radial-gradient(#82b9ff 1px, transparent 1px); background-size: 25px 25px; mask-image: linear-gradient(110deg, transparent 40%, #000); }
+.heroGrid { column-gap: 40px; row-gap: 30px; }
+.heroMedia { grid-column: 2; grid-row: 1; min-width: 0; position: relative; }
+.heroMedia::before { content: ""; position: absolute; width: 80%; aspect-ratio: 1; left: 10%; top: -20%; pointer-events: none; z-index: -1; border: 1px solid #65b7ff28; border-radius: 50%; box-shadow: 0 0 0 24px #64a7fa08, 0 0 0 54px #64a7fa05; }
+.heroBanner { position: relative; display: block; border-radius: 18px; box-shadow: 0 24px 55px #020d2c55, 0 0 0 7px #ffffff06; }
+.heroBanner::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 25%, #ffffff28 45%, transparent 65%); transform: translateX(-120%); }
+.heroBanner:hover::after { transform: translateX(120%); transition: transform .85s ease; }
+.heroTechRow { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.heroTechRow span { padding: 5px 11px; color: #dcecff; border: 1px solid #8fc3ff38; border-radius: 7px; background: #0a2d5ab3; font: 700 12px/1.5 "Segoe UI", Arial, sans-serif; }
+.heroTechRow span:last-child { margin-left: auto; color: #ffda70; border-color: #ffcf493b; }
+.heroProof { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.heroProof > div { padding: 15px 16px; display: flex; gap: 12px; align-items: center; background: linear-gradient(135deg, #ffffff0d, #ffffff04); border: 1px solid #b0d3ff30; border-radius: 13px; }
+.heroProof strong { color: #ffda70; font-size: 28px; line-height: 1; letter-spacing: -.05em; }
+.heroProof span { color: #e2edfc; font-size: 12px; line-height: 1.55; }
+.heroProof b { display: block; color: #fff; font-size: 13px; }
+.homeIntro .heroTagline { line-height: 1.12; }
+.homeIntro h1 { font-size: clamp(19px, 1.7vw, 24px); }
+.sidecat a { min-height: 43px; }
+.sidecat .ico { transition: transform .2s ease; }
+.sidecat a:hover .ico { transform: translateY(-2px); }
+.mobileNavLabel { display: none; }
+.nav .links a { position: relative; }
+.nav .links a::after { content: ""; position: absolute; height: 3px; bottom: 5px; left: 12px; right: 12px; background: #0759d6; border-radius: 2px; transform: scaleX(0); transition: transform .22s ease; transform-origin: left; }
+.nav .links a:hover::after, .nav .links a.active::after { transform: scaleX(1); }
+
+/* Motion reacts to browsing and keeps all content readable without JavaScript. */
+.focusCard, .programCard, .knowledgeCard, .pathstep, .aboutPillar, .contactitem {
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.heroActions a, .programActions a, .aboutActions a, .embeddedActions a, .cta,
+.programOutcome a, .achievementBar a, .contactActions a, .float, .footerMapLink {
+  transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease;
+}
+.awardgrid .awardPhoto { transition: filter .3s ease; }
+.awardControls button { min-height: 44px; min-width: 44px; transition: background-color .2s ease, box-shadow .2s ease; }
+.awardControls button:hover { box-shadow: 0 5px 14px #0759d618; }
+.awardgrid:focus-visible { outline-offset: 3px; border-radius: 18px; }
+.awardgrid.is-carousel { scroll-padding-left: 2px; }
+.reveal-ready.is-revealed { animation: section-arrive .65s cubic-bezier(.2,.65,.3,1); animation-delay: var(--reveal-delay, 0ms); animation-fill-mode: backwards; }
+.reveal-ready:focus-within { animation: none; }
+@keyframes section-arrive { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hero-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .heroCopy { animation: hero-arrive .7s ease both; }
+  .heroMedia { animation: hero-arrive .85s .1s ease both; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .focusCard:hover, .programCard:hover, .knowledgeCard:hover, .pathstep:hover, .aboutPillar:hover { transform: translateY(-5px); border-color: #b6cdeb; box-shadow: 0 16px 34px #0b285416; }
+  .heroActions a:hover, .programActions a:hover, .aboutActions a:hover,
+  .embeddedActions a:hover, .cta:hover, .programOutcome a:hover,
+  .achievementBar a:hover, .contactActions a:hover, .float:hover { transform: translateY(-2px); box-shadow: 0 8px 22px #07183125; }
+  .awardgrid .award:hover .awardPhoto { filter: saturate(1.06); }
+  .contactitem:hover { border-color: #b6cdeb; background: #eef5ff; }
+}
+@media (max-width: 1100px) {
+  .heroGrid { column-gap: 25px; }
+  .heroProof > div { padding: 12px; gap: 8px; }
+  .heroProof strong { font-size: 24px; }
+  .heroProof span { font-size: 11px; }
+}
+@media (max-width: 760px) {
+  html { scroll-padding-top: 68px; }
+  .mobileNavLabel { display: block; color: #09234a; font-size: 13px; font-weight: 800; }
+  .nav { justify-content: space-between; }
+  .links.open { max-height: calc(100dvh - 65px); overflow-y: auto; }
+  .nav .links a { min-height: 48px; }
+  .nav .links a::after { display: none; }
+  .heroGrid { row-gap: 26px; }
+  .heroMedia { grid-column: 1; grid-row: 2; }
+  .heroTechRow { margin-bottom: 13px; }
+  .heroTechRow span { font-size: 11px; padding: 4px 9px; }
+  .heroProof { margin-top: 15px; gap: 9px; }
+  .heroProof > div { padding: 12px 10px; }
+  .heroProof b { font-size: 12px; }
+  .sectionTitle h2 { line-height: 1.2; }
+  .sectionTitle p { line-height: 1.65; }
+  .programHead { grid-template-columns: 76px minmax(0, 1fr); gap: 13px; padding: 20px 18px 15px; }
+  .programIcon { width: 76px; height: 65px; }
+  .programIcon.logoPair a { width: 33px; }
+  .programIcon.logoPair img, .programIcon.logoPair img.pythonLogo { width: 29px; height: 29px; }
+  .programIcon.logoQuad img { width: 22px; height: 22px; flex-basis: 22px; }
+  .programHead h3 { font-size: 21px; }
+  .programMeta, .programLead, .programStages, .programActions { padding-left: 18px; padding-right: 18px; }
+  .programActions a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .focusCard { min-height: 190px; }
+  .knowledgeCard { min-height: 210px; }
+  .float { padding: 11px 14px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .footer { padding-bottom: 75px; }
+}
+@media (max-width: 380px) {
+  .heroTechRow { gap: 5px; }
+  .heroTechRow span { padding: 4px 7px; font-size: 10px; }
+  .heroProof { grid-template-columns: 1fr; }
+  .heroProof > div { padding: 11px 14px; }
+  .heroProof span { font-size: 12px; }
+  .heroProof b { display: inline; margin-right: 4px; }
+  .programHead h3 { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

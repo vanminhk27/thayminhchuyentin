@@ -26,38 +26,109 @@ const menuToggle=document.getElementById("menuToggle"),mainNav=document.getEleme
 const sections=[...document.querySelectorAll("main section[id]")],navLinks=[...mainNav.querySelectorAll("a[href^='#']")];const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+entry.target.id))}),{rootMargin:"-25% 0px -65% 0px"});sections.forEach(section=>observer.observe(section));
 
 
-/* Student achievement carousel: progressive enhancement; original navigation and search are unchanged. */
-(()=>{
-  const track=document.getElementById("awardTrack"), controls=document.querySelector(".awardControls");
-  if(!track||!controls||track.children.length<2)return;
-  const prev=document.getElementById("awardPrev"),next=document.getElementById("awardNext"),pause=document.getElementById("awardPause");
-  if(!prev||!next||!pause)return;
-  track.classList.add("is-carousel");controls.hidden=false;
-  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let stopped=reduced.matches,hovered=false,focused=false,visible=false,lastInteraction=0;
-  const sync=()=>{pause.textContent=stopped?"Tiếp tục":"Tạm dừng";pause.setAttribute("aria-pressed",String(stopped));};
-  const move=direction=>{
-    const max=Math.max(0,track.scrollWidth-track.clientWidth);
-    if(max<2)return;
-    const stride=track.children[1].offsetLeft-track.children[0].offsetLeft;
-    if(stride<=0)return;
-    let target=track.scrollLeft+direction*stride;
-    if(direction>0&&track.scrollLeft>=max-3)target=0;
-    if(direction<0&&track.scrollLeft<=3)target=max;
-    track.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:reduced.matches?"auto":"smooth"});
+/* Student achievement carousel: progressive enhancement with optional autoplay. */
+(() => {
+  const track = document.getElementById("awardTrack");
+  const controls = document.querySelector(".awardControls");
+  const prev = document.getElementById("awardPrev");
+  const next = document.getElementById("awardNext");
+  const pause = document.getElementById("awardPause");
+  if (!track || !controls || !prev || !next || !pause || track.children.length < 2) return;
+
+  const region = track.closest("section") || track;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let stopped = reduced.matches;
+  let hovered = false;
+  let focused = false;
+  let visible = false;
+  let lastInteraction = 0;
+
+  track.classList.add("is-carousel");
+  track.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight Home End");
+  controls.hidden = false;
+  [prev, next, pause].forEach(button => button.setAttribute("aria-controls", track.id));
+
+  const sync = () => {
+    pause.textContent = stopped ? "Tiếp tục" : "Tạm dừng";
+    pause.setAttribute("aria-pressed", String(stopped));
+    pause.setAttribute("aria-label", stopped ? "Tiếp tục trình chiếu thành tích" : "Tạm dừng trình chiếu thành tích");
   };
-  const interacted=()=>{lastInteraction=Date.now();};
-  prev.addEventListener("click",()=>{interacted();move(-1);});
-  next.addEventListener("click",()=>{interacted();move(1);});
-  pause.addEventListener("click",()=>{stopped=!stopped;interacted();sync();});
-  track.addEventListener("pointerenter",()=>{hovered=true;});
-  track.addEventListener("pointerleave",()=>{hovered=false;});
-  track.addEventListener("pointerdown",interacted,{passive:true});
-  track.addEventListener("touchend",interacted,{passive:true});
-  track.addEventListener("focusin",()=>{focused=true;});
-  track.addEventListener("focusout",event=>{focused=track.contains(event.relatedTarget);});
-  if(reduced.addEventListener)reduced.addEventListener("change",()=>{if(reduced.matches){stopped=true;sync();}});
-  if("IntersectionObserver" in window)new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);},{threshold:.15}).observe(track);else visible=true;
+  const interacted = () => { lastInteraction = Date.now(); };
+  const scrollTo = (left, wrap = false) => track.scrollTo({
+    left,
+    behavior: reduced.matches || wrap ? "auto" : "smooth"
+  });
+  const move = direction => {
+    const max = Math.max(0, track.scrollWidth - track.clientWidth);
+    const stride = track.children[1].offsetLeft - track.children[0].offsetLeft;
+    if (max < 2 || stride <= 0) return;
+    const wrap = direction > 0 ? track.scrollLeft >= max - 3 : track.scrollLeft <= 3;
+    const target = wrap ? (direction > 0 ? 0 : max) : track.scrollLeft + direction * stride;
+    scrollTo(Math.max(0, Math.min(max, target)), wrap);
+  };
+
+  prev.addEventListener("click", () => { interacted(); move(-1); });
+  next.addEventListener("click", () => { interacted(); move(1); });
+  pause.addEventListener("click", () => { stopped = !stopped; interacted(); sync(); });
+  track.addEventListener("keydown", event => {
+    if (event.target !== track || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    interacted();
+    if (event.key === "Home") scrollTo(0);
+    else if (event.key === "End") scrollTo(track.scrollWidth - track.clientWidth);
+    else move(event.key === "ArrowLeft" ? -1 : 1);
+  });
+  // Touch pointers do not have a persistent hover state after a swipe.
+  region.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") hovered = true; });
+  region.addEventListener("pointerleave", () => { hovered = false; });
+  track.addEventListener("pointerdown", interacted, { passive: true });
+  track.addEventListener("touchend", interacted, { passive: true });
+  track.addEventListener("wheel", interacted, { passive: true });
+  region.addEventListener("focusin", () => { focused = true; });
+  region.addEventListener("focusout", event => {
+    focused = region.contains(event.relatedTarget);
+    interacted();
+  });
+  document.addEventListener("visibilitychange", interacted);
+  if (reduced.addEventListener) reduced.addEventListener("change", () => {
+    if (reduced.matches) { stopped = true; sync(); }
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(entries => {
+      visible = entries.some(entry => entry.isIntersecting);
+    }, { threshold: 0.15 }).observe(track);
+  } else visible = true;
+
   sync();
-  setInterval(()=>{if(!stopped&&!hovered&&!focused&&visible&&!document.hidden&&Date.now()-lastInteraction>6000)move(1);},4500);
+  setInterval(() => {
+    if (!stopped && !hovered && !focused && visible && !document.hidden && Date.now() - lastInteraction > 6000) move(1);
+  }, 4500);
+})();
+
+/* One-shot entry motion. Content stays visible until its optional animation starts. */
+(() => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduced.matches || !("IntersectionObserver" in window)) return;
+  const targets = [...document.querySelectorAll(
+    ".focusCard, .benefit, .aboutVisual, .aboutText, .sectionTitle, .programCard, " +
+    ".embeddedCopy, .embeddedFlow, .pathstep, .featuredAwardWrap, .practiceIntro, .curriculumGroup, " +
+    ".knowledgeCard, .contactInfo, .hotbox, #footerLocation"
+  )];
+  const reveal = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-revealed");
+      reveal.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+  targets.forEach((target, index) => {
+    target.classList.add("reveal-ready");
+    target.style.setProperty("--reveal-delay", `${(index % 3) * 70}ms`);
+    reveal.observe(target);
+  });
+  if (reduced.addEventListener) reduced.addEventListener("change", () => {
+    if (!reduced.matches) return;
+    reveal.disconnect();
+    targets.forEach(target => target.classList.remove("reveal-ready", "is-revealed"));
+  });
 })();
