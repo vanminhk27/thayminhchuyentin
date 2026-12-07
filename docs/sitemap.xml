@@ -2,79 +2,115 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://thayminhchuyentin.io.vn/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://thayminhchuyentin.io.vn/kien-thuc.html</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thayminhchuyentin.io.vn/day-lap-trinh-vung-tau.html</loc>
-    <lastmod>2026-09-15</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://thayminhchuyentin.io.vn/ai-goi-y-code.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thayminhchuyentin.io.vn/hoc-lap-trinh-online-cho-hoc-sinh.html</loc>
-    <lastmod>2026-09-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thayminhchuyentin.io.vn/lap-trinh-cho-tre-em.html</loc>
-    <lastmod>2026-09-15</lastmod>
+    <loc>https://thayminhchuyentin.io.vn/hoc-scratch-cho-hoc-sinh-tieu-hoc.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thayminhchuyentin.io.vn/hoc-python-cho-hoc-sinh.html</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thayminhchuyentin.io.vn/python-ai-he-thong-nhung-tin-hoc-tre-d2-d3.html</loc>
-    <lastmod>2026-08-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thayminhchuyentin.io.vn/luyen-thi-chuyen-tin.html</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thayminhchuyentin.io.vn/luyen-thi-tin-hoc-tre.html</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thayminhchuyentin.io.vn/luyen-thi-hoc-sinh-gioi-tin-hoc.html</loc>
-    <lastmod>2026-08-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://thayminhchuyentin.io.vn/luyen-thi-olympic-tin-hoc.html</loc>
-    <lastmod>2026-08-30</lastmod>
+    <loc>https://thayminhchuyentin.io.vn/hoc-lap-trinh-ai-cho-hoc-sinh.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thayminhchuyentin.io.vn/hoc-cpp-thuat-toan-cho-hoc-sinh.html</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://thayminhchuyentin.io.vn/hoc-lap-trinh-web-cho-hoc-sinh.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://thayminhchuyentin.io.vn/luyen-thi-tin-hoc-tre.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://thayminhchuyentin.io.vn/luyen-thi-khoa-hoc-ky-thuat.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://thayminhchuyentin.io.vn/python-ai-he-thong-nhung-tin-hoc-tre-d2-d3.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://thayminhchuyentin.io.vn/luyen-thi-chuyen-tin.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://thayminhchuyentin.io.vn/luyen-thi-hoc-sinh-gioi-tin-hoc.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://thayminhchuyentin.io.vn/luyen-thi-olympic-tin-hoc.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://thayminhchuyentin.io.vn/day-lap-trinh-vung-tau.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://thayminhchuyentin.io.vn/hoc-lap-trinh-online-cho-hoc-sinh.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://thayminhchuyentin.io.vn/lap-trinh-cho-tre-em.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://thayminhchuyentin.io.vn/thanh-tich-hoc-sinh.html</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://thayminhchuyentin.io.vn/album-hoc-sinh.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -82,32 +118,30 @@
     <loc>https://thayminhchuyentin.io.vn/problems.html</loc>
     <lastmod>2026-08-25</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://thayminhchuyentin.io.vn/bai-tap/tong-hai-so.html</loc>
     <lastmod>2026-08-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://thayminhchuyentin.io.vn/bai-tap/kiem-tra-so-nguyen-to.html</loc>
     <lastmod>2026-08-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://thayminhchuyentin.io.vn/bai-tap/tong-lon-nhat-day-con.html</loc>
     <lastmod>2026-08-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://thayminhchuyentin.io.vn/bai-tap/duong-di-ngan-nhat.html</loc>
     <lastmod>2026-08-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
-  <url><loc>https://thayminhchuyentin.io.vn/ai-goi-y-toan.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://thayminhchuyentin.io.vn/album-hoc-sinh.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
