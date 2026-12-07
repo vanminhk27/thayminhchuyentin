@@ -1,5 +1,6 @@
 const normalize=text=>text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 const searchItems=[
+  {title:"Album ảnh học sinh",note:"Lớp học · Tin học trẻ · KHKT · Dự án AI",keywords:"album anh hoc sinh hinh anh lop hoc ky niem hoat dong cuoc thi",target:"album-hoc-sinh.html"},
   {title:"Lập trình Scratch",note:"9 Level · 12 buổi/Level",keywords:"scratch tieu hoc tin hoc tre sang tao",target:"#courses"},
   {title:"Dạy lập trình tại Vũng Tàu",note:"Học tại Rạch Dừa",keywords:"lop hoc gia su tin hoc lap trinh vung tau rach dua binh gia",target:"day-lap-trinh-vung-tau.html"},
   {title:"Học lập trình online",note:"Dạy trực tuyến toàn quốc",keywords:"hoc lap trinh online truc tuyen cho hoc sinh c++ python",target:"hoc-lap-trinh-online-cho-hoc-sinh.html"},
